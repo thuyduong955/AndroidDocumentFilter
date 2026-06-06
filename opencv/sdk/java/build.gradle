@@ -1,0 +1,28 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "org.opencv"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    buildFeatures {
+        aidl = true
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            resources.srcDirs = ['src']
+            aidl.srcDirs = ['src']
+            renderscript.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+            // Link to the native libraries
+            jniLibs.srcDirs = ['../native/libs']
+        }
+    }
+}
